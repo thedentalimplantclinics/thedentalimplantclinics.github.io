@@ -113,6 +113,7 @@
       const button = event.target.closest('button');
       if (!button) return;
       if (button === toggle) { held = false; setPlaying(!playing); return; }
+      if (button.getAttribute('command') === 'show-modal') { setPlaying(false); return; } // reading a popup
       const { carouselGo } = button.dataset;
       const target = button.hasAttribute('data-carousel-prev') ? active - 1
         : button.hasAttribute('data-carousel-next') ? active + 1
